@@ -9,11 +9,15 @@ class UrlService(
     private val db: UrlRepository,
     private val redisTemplate: StringRedisTemplate,
 ) {
+    companion object {
+        private const val DEFAULT_COUNTER_START_VALUE = 10000L
+    }
+
     fun getExistingUrl(fullUrl: String): Url? = db.findByFullUrl(fullUrl)
 
     fun getNextId(): Long {
         val key = "counter"
-        return redisTemplate.opsForValue().increment(key) ?: 1L
+        return redisTemplate.opsForValue().increment(key) ?: DEFAULT_COUNTER_START_VALUE
     }
 
     fun save(url: Url): Url {

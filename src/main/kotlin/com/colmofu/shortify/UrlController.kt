@@ -25,13 +25,12 @@ class UrlController(
     @PostMapping
     fun createShortUrl(
         @RequestBody url: Url,
-    ): ResponseEntity<Url> {
+    ): ResponseEntity<String> {
         logger.info("POST request: full url: '{}'", url.fullUrl)
 
         val existingUrl: Url? = service.getExistingUrl(url.fullUrl)
-        logger.info("DEBUG 2: existingUrl: {}", existingUrl)
         if (existingUrl != null) {
-            return ResponseEntity.ok(existingUrl)
+            return ResponseEntity.ok(existingUrl.shortUrl)
         }
 
         val id: Long = service.getNextId()
@@ -44,21 +43,21 @@ class UrlController(
 
         val newUrl = service.save(updatedUrl)
         logger.info("Successful POST request: full url: '{}',shortened alias '{}'.", url.fullUrl, newUrl.shortUrl)
-        return ResponseEntity.ok(newUrl)
+        return ResponseEntity.ok(newUrl.shortUrl)
     }
 
     @GetMapping("/{shortUrl}")
     fun getFullUrl(
         @PathVariable shortUrl: String,
-    ): ResponseEntity<Url> {
+    ): ResponseEntity<String> {
         logger.info("GET request: alias: {}", shortUrl)
         val id: List<Long> = sqids.decode(shortUrl)
         val url = service.getUrl(id[0])
         return if (url != null) {
             logger.info("Successful GET request: alias '{}', resolved URL '{}'", url.shortUrl, url.fullUrl)
-            ResponseEntity.ok(url)
+            ResponseEntity.ok(url.fullUrl)
         } else {
-            logger.info("Unsuccessful GET request: alias '{}',", shortUrl)
+            logger.error("Unsuccessful GET request: alias '{}',", shortUrl)
             ResponseEntity.notFound().build()
         }
     }

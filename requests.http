@@ -7,12 +7,15 @@ POST http://localhost:8080/
 Content-Type: application/json
 
 {
-  "fullUrl": "colmofu.com/this/url/is/too/long"
+  "fullUrl": "colmofu.com/this/url/is/too/long33"
 }
 
+> {%
+    client.global.set("shortUrl", response.body);
+%}
 ### Example GET Request (Positive)
 
-GET http://localhost:8080/OI
+GET http://localhost:8080/{{shortUrl}}
 
 ### Example GET Request (Negative)
 
