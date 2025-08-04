@@ -1,6 +1,19 @@
-### GET request to example server
-GET https://examples.http-client.intellij.net/get
-    ?generated-in=IntelliJ IDEA
+### Healthcheck
+GET http://localhost:8080/
 
-###
-// to be filled out with the various requests, for easy testing.
+
+### Example POST Request with Long Url
+POST http://localhost:8080/
+Content-Type: application/json
+
+{
+  "fullUrl": "colmofu.com/this/url/is/too/long"
+}
+
+### Example GET Request (Positive)
+
+GET http://localhost:8080/OI
+
+### Example GET Request (Negative)
+
+GET http://localhost:8080/nonexistentshorturl

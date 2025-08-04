@@ -1,0 +1,9 @@
+-- schema.sql
+CREATE TABLE IF NOT EXISTS urls (
+    id INT PRIMARY KEY,
+    full_url VARCHAR NOT NULL,
+    short_url VARCHAR NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    is_active BOOLEAN DEFAULT TRUE
+);
